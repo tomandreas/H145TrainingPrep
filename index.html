@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>H145 Sim Eval Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e14;
+  --surface:#11151c;
+  --surface-2:#1a1f29;
+  --surface-3:#222834;
+  --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.18);
+  --text:#e8eaed;
+  --text-dim:#9aa0a6;
+  --text-faint:#5c6470;
+  --amber:#e8a020;
+  --amber-soft:rgba(232,160,32,0.12);
+  --blue:#4ea8de;
+  --blue-soft:rgba(78,168,222,0.12);
+  --green:#6db870;
+  --green-soft:rgba(109,184,112,0.14);
+  --red:#e0625a;
+  --red-soft:rgba(224,98,90,0.14);
+  --display:'Bebas Neue',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:14px;line-height:1.5;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+body{
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  background-attachment:fixed;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+.app{max-width:520px;margin:0 auto;padding:16px 16px 32px}
+button{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ======= HEADER ======= */
+.header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding:8px 0 16px;border-bottom:1px solid var(--border);margin-bottom:20px;
+  position:relative;
+}
+.header::after{
+  content:"";position:absolute;bottom:-1px;left:0;width:60px;height:2px;
+  background:var(--amber);
+}
+.header .title-block .kicker{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.18em;
+  color:var(--amber);text-transform:uppercase;
+}
+.header h1{
+  font-family:var(--display);font-size:30px;font-weight:400;
+  letter-spacing:0.03em;line-height:1;margin-top:2px;
+}
+.header .meta{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.12em;
+  color:var(--text-faint);text-align:right;text-transform:uppercase;
+}
+.header .meta b{color:var(--blue);font-weight:500}
+
+/* ======= BACK BAR ======= */
+.backbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.back-btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--text-dim);
+  background:none;border:none;cursor:pointer;padding:6px 0;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.back-btn:hover{color:var(--amber)}
+.crumb{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.18em;
+  color:var(--amber);text-transform:uppercase;
+}
+
+/* ======= MODULE CARDS (HOME) ======= */
+.dash-intro{
+  font-family:var(--mono);font-size:12px;color:var(--text-dim);
+  letter-spacing:0.02em;margin-bottom:18px;line-height:1.6;
+}
+.dash-intro b{color:var(--text);font-weight:500}
+.module-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.module-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:4px;
+  padding:16px 18px;cursor:pointer;display:block;
+  width:100%;text-align:left;
+  font-family:inherit;font-size:inherit;color:inherit;
+  transition:border-color .15s,background .15s,transform .08s;
+  position:relative;overflow:hidden;
+}
+.module-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--amber);opacity:0;transition:opacity .2s;
+}
+.module-card:hover{border-color:var(--border-strong)}
+.module-card:hover::before{opacity:1}
+.module-card:active{transform:scale(0.995)}
+.module-card .num{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.18em;
+  color:var(--amber);
+}
+.module-card h3{
+  font-family:var(--display);font-size:24px;font-weight:400;
+  letter-spacing:0.02em;margin:2px 0 4px;
+}
+.module-card .desc{
+  font-size:13px;color:var(--text-dim);margin-bottom:10px;line-height:1.5;
+}
+.module-card .stat-row{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.06em;
+  color:var(--text-faint);text-transform:uppercase;
+}
+.module-card .stat-row b{color:var(--blue);font-weight:500}
+.progress-bar{
+  flex:1;height:2px;background:rgba(255,255,255,0.06);
+  border-radius:1px;overflow:hidden;
+}
+.progress-bar .fill{
+  height:100%;background:var(--amber);transition:width .3s;
+}
+
+/* ======= SUBNAV ======= */
+.subnav{
+  display:flex;gap:0;margin-bottom:16px;
+  border:1px solid var(--border);border-radius:3px;overflow:hidden;
+  background:var(--surface);
+}
+.subnav button{
+  flex:1;background:none;border:none;padding:10px 8px;cursor:pointer;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.12em;
+  color:var(--text-faint);text-transform:uppercase;
+  border-right:1px solid var(--border);
+}
+.subnav button:last-child{border-right:none}
+.subnav button.active{
+  background:var(--amber-soft);color:var(--amber);
+}
+
+/* ======= FLASHCARD ======= */
+.fc-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.14em;
+  color:var(--text-faint);text-transform:uppercase;margin-bottom:10px;
+}
+.fc-meta .title{color:var(--text-dim)}
+.flashcard{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:4px;padding:30px 20px;min-height:240px;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;margin-bottom:14px;
+  position:relative;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.flashcard:hover{border-color:var(--amber)}
+.flashcard.revealed{background:var(--surface-2)}
+.flashcard .question{
+  font-family:var(--mono);font-size:14px;color:var(--text-dim);
+  margin-bottom:18px;letter-spacing:0.02em;line-height:1.5;
+}
+.flashcard .reveal-hint{
+  font-family:var(--mono);font-size:10px;color:var(--text-faint);
+  letter-spacing:0.18em;text-transform:uppercase;margin-top:10px;
+}
+.flashcard .answer{
+  font-family:var(--display);font-size:38px;color:var(--amber);
+  letter-spacing:0.02em;white-space:pre-line;line-height:1.05;
+  text-align:center;
+}
+.flashcard .answer.long{
+  font-family:var(--mono);font-size:14px;color:var(--text);
+  line-height:1.7;white-space:pre-line;letter-spacing:0;
+  font-weight:400;
+}
+.flashcard .followup{
+  font-family:var(--mono);font-size:11px;color:var(--blue);
+  margin-top:14px;line-height:1.5;letter-spacing:0;font-weight:300;
+  border-top:1px solid var(--border);padding-top:12px;width:100%;
+}
+.fc-actions{display:flex;gap:8px}
+.fc-actions .btn{flex:1}
+
+/* ======= BUTTONS ======= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--border-strong);
+  color:var(--text);padding:12px 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;cursor:pointer;border-radius:2px;
+  transition:background .15s,border-color .15s,color .15s;
+  user-select:none;
+}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+.btn:active{background:var(--amber-soft)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:var(--bg);font-weight:600}
+.btn.primary:hover{background:#f0b340;color:var(--bg)}
+.btn.success{border-color:var(--green);color:var(--green)}
+.btn.success:hover{background:var(--green-soft)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.block{width:100%;padding:14px 20px}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* ======= CALLOUT DRILL ======= */
+.situation-block{
+  background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--blue);border-radius:3px;
+  padding:14px 16px;margin-bottom:12px;
+}
+.situation-block .label{
+  font-family:var(--mono);font-size:9px;letter-spacing:0.18em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:6px;
+}
+.situation-block .text{
+  font-size:14px;color:var(--text);line-height:1.55;
+}
+.prompt-block{
+  background:transparent;border:1px dashed var(--border-strong);
+  border-radius:3px;padding:14px 16px;margin-bottom:14px;text-align:center;
+}
+.prompt-block .label{
+  font-family:var(--mono);font-size:9px;letter-spacing:0.18em;
+  color:var(--amber);text-transform:uppercase;margin-bottom:6px;
+}
+.prompt-block .text{font-size:14px;color:var(--text-dim);font-style:italic}
+.answer-reveal{
+  background:var(--surface-2);border:1px solid var(--amber);
+  border-radius:3px;padding:18px 16px;text-align:center;margin-bottom:14px;
+  animation:slideIn .25s ease-out;
+}
+.answer-reveal .label{
+  font-family:var(--mono);font-size:9px;letter-spacing:0.18em;
+  color:var(--amber);text-transform:uppercase;margin-bottom:8px;
+}
+.answer-reveal .quote{
+  font-family:var(--display);font-size:30px;color:var(--text);
+  letter-spacing:0.02em;line-height:1.1;
+}
+.answer-reveal .quote::before{content:"« ";color:var(--amber)}
+.answer-reveal .quote::after{content:" »";color:var(--amber)}
+.answer-reveal .followup{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  margin-top:12px;line-height:1.55;letter-spacing:0;
+  border-top:1px solid var(--border);padding-top:10px;
+}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:none}
+}
+
+/* ======= PROCEDURE ORDERING ======= */
+.proc-info{
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  letter-spacing:0.02em;margin-bottom:14px;line-height:1.6;
+}
+.proc-info b{color:var(--blue)}
+.step-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.step{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:3px;padding:12px 14px;cursor:pointer;
+  transition:border-color .15s,background .15s,transform .08s;
+}
+.step:hover{border-color:var(--border-strong)}
+.step:active{transform:scale(0.995)}
+.step.placed{
+  background:var(--amber-soft);border-color:var(--amber);
+  cursor:default;
+}
+.step.correct{background:var(--green-soft);border-color:var(--green)}
+.step.wrong{background:var(--red-soft);border-color:var(--red)}
+.step .badge{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
+  background:var(--surface-3);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  font-weight:600;
+}
+.step.placed .badge{background:var(--amber);color:var(--bg);border-color:var(--amber)}
+.step.correct .badge{background:var(--green);color:var(--bg);border-color:var(--green)}
+.step.wrong .badge{background:var(--red);color:var(--bg);border-color:var(--red)}
+.step .body{flex:1}
+.step .body .item{
+  font-family:var(--mono);font-size:12px;color:var(--text);
+  line-height:1.5;letter-spacing:0;
+}
+.step .body .item b{color:var(--amber);font-weight:500}
+.step.correct .body .item b,.step.placed .body .item b{color:var(--text)}
+.step .actual{
+  font-family:var(--mono);font-size:10px;color:var(--text-faint);
+  margin-top:4px;letter-spacing:0;
+}
+.step .actual b{color:var(--green)}
+
+/* ======= SCENARIO QUIZ ======= */
+.scen-question{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:3px;padding:18px 16px;margin-bottom:16px;
+  font-size:15px;line-height:1.55;color:var(--text);
+}
+.option-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.option{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:3px;padding:14px 16px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:12px;
+  transition:border-color .15s,background .15s,transform .08s;
+  font-family:var(--mono);font-size:13px;line-height:1.5;
+  letter-spacing:0;text-align:left;width:100%;
+  color:var(--text);
+}
+.option:hover:not(.locked){border-color:var(--border-strong)}
+.option:active:not(.locked){transform:scale(0.995)}
+.option.locked{cursor:default}
+.option.correct{background:var(--green-soft);border-color:var(--green);color:var(--text)}
+.option.wrong{background:var(--red-soft);border-color:var(--red);color:var(--text)}
+.option.correct .letter{background:var(--green);color:var(--bg)}
+.option.wrong .letter{background:var(--red);color:var(--bg)}
+.option .letter{
+  flex-shrink:0;width:24px;height:24px;border-radius:50%;
+  background:var(--surface-3);color:var(--text-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:11px;letter-spacing:0;
+}
+.scen-explain{
+  font-family:var(--mono);font-size:12px;color:var(--blue);
+  background:var(--blue-soft);border-left:2px solid var(--blue);
+  padding:12px 14px;border-radius:2px;margin-bottom:14px;line-height:1.55;
+  letter-spacing:0;
+}
+
+/* ======= REFERENCE ======= */
+.ref-section{margin-bottom:24px}
+.ref-section h2{
+  font-family:var(--display);font-size:22px;font-weight:400;
+  letter-spacing:0.03em;color:var(--amber);margin-bottom:8px;
+  border-bottom:1px solid var(--border);padding-bottom:6px;
+}
+.ref-table{
+  width:100%;border-collapse:collapse;
+  font-family:var(--mono);font-size:12px;
+}
+.ref-table tr{border-bottom:1px solid var(--border)}
+.ref-table tr:last-child{border-bottom:none}
+.ref-table td{padding:9px 4px;letter-spacing:0;vertical-align:top}
+.ref-table td:first-child{color:var(--text-dim);width:55%}
+.ref-table td:last-child{color:var(--amber);text-align:right;font-weight:500}
+.ref-list{
+  font-family:var(--mono);font-size:12px;line-height:1.7;
+  letter-spacing:0;color:var(--text);
+}
+.ref-list .step-num{color:var(--amber);margin-right:8px}
+.ref-list .note{color:var(--blue);font-size:11px;margin-top:4px;display:block}
+.ref-list .sub{color:var(--text-dim);font-size:11px;margin:6px 0 4px}
+
+/* ======= PROGRESS / RESULT ======= */
+.result-card{
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:4px;padding:20px 18px;margin-bottom:14px;text-align:center;
+}
+.result-card.win{border-color:var(--green)}
+.result-card.fail{border-color:var(--red)}
+.result-card .label{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;
+}
+.result-card .score{
+  font-family:var(--display);font-size:54px;line-height:1;
+  color:var(--amber);margin-bottom:4px;
+}
+.result-card.win .score{color:var(--green)}
+.result-card.fail .score{color:var(--red)}
+.result-card .sub{
+  font-family:var(--mono);font-size:12px;color:var(--text-dim);
+  letter-spacing:0;
+}
+
+/* ======= EMPTY/INFO ======= */
+.info{
+  font-family:var(--mono);font-size:12px;color:var(--text-dim);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:3px;padding:12px 14px;margin-bottom:14px;line-height:1.55;
+  letter-spacing:0;
+}
+
+/* ======= BOTTOM NAV ======= */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(11,14,20,0.95);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:6px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index:100;
+}
+.nav-item{
+  flex:1;text-align:center;padding:6px 4px;cursor:pointer;
+  background:none;border:none;color:var(--text-faint);
+  font-family:var(--mono);font-size:9px;letter-spacing:0.12em;
+  text-transform:uppercase;transition:color .15s;
+}
+.nav-item:hover{color:var(--text-dim)}
+.nav-item.active{color:var(--amber)}
+.nav-item .ico{
+  display:block;font-family:var(--display);font-size:18px;
+  font-weight:400;margin-bottom:2px;letter-spacing:0.02em;
+}
+
+/* ======= MISC ======= */
+.divider{
+  height:1px;background:var(--border);margin:18px 0;
+}
+.hint{
+  font-family:var(--mono);font-size:10px;color:var(--text-faint);
+  letter-spacing:0.06em;text-align:center;margin:8px 0;
+  text-transform:uppercase;
+}
+.row{display:flex;gap:8px;align-items:center}
+.row .btn{flex:1}
+.fade-in{animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.section-title{
+  font-family:var(--display);font-size:24px;font-weight:400;
+  letter-spacing:0.03em;margin:8px 0 4px;
+}
+.section-sub{
+  font-family:var(--mono);font-size:11px;color:var(--text-faint);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;
+}
+
+/* tiny screens */
+@media (max-width:360px){
+  .header h1{font-size:24px}
+  .module-card h3{font-size:20px}
+  .flashcard .answer{font-size:30px}
+  .answer-reveal .quote{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="title-block">
+      <div class="kicker">H145 / BK117 D-3</div>
+      <h1>SIM EVAL PREP</h1>
+    </div>
+    <div class="meta">
+      WEEK 21 · 2026<br>
+      ROLE: <b>CDR</b>
+    </div>
+  </header>
+  <div id="view"></div>
+</div>
+
+<nav class="nav">
+  <button class="nav-item" data-route="home"><span class="ico">⌂</span>HOME</button>
+  <button class="nav-item" data-route="cards"><span class="ico">▤</span>CARDS</button>
+  <button class="nav-item" data-route="callouts"><span class="ico">»</span>CALLOUTS</button>
+  <button class="nav-item" data-route="procs"><span class="ico">≡</span>STEPS</button>
+  <button class="nav-item" data-route="quiz"><span class="ico">?</span>QUIZ</button>
+</nav>
+
+<script>
+/* ============================================================
+ * STORAGE — works in artifact (window.storage) and standalone
+ * ============================================================ */
+const Storage = {
+  has: typeof window.storage !== 'undefined',
+  async get(key){
+    if(this.has){
+      try{const r=await window.storage.get(key);return r?r.value:null}
+      catch(e){return null}
+    }
+    try{return localStorage.getItem(key)}catch(e){return null}
+  },
+  async set(key,value){
+    if(this.has){
+      try{await window.storage.set(key,value)}catch(e){}
+      return;
+    }
+    try{localStorage.setItem(key,value)}catch(e){}
+  }
+};
+
+/* ============================================================
+ * DATA — extracted from OM-B, FLM, and sim-eval brief
+ * ============================================================ */
+const DATA = {
+  speeds: [
+    {q:"Vtoss\nTakeoff Safety Speed", a:"45 KIAS"},
+    {q:"Vy\nBest Rate of Climb", a:"65 KIAS"},
+    {q:"Climb Speed", a:"70 KIAS"},
+    {q:"Enroute Speed", a:"120 KIAS"},
+    {q:"Final Approach Speed", a:"100 KIAS"},
+    {q:"Autorotation\nspeed range", a:"60–90 KIAS\n75 recommended"},
+    {q:"Max Range\nautorotation", a:"90 KIAS"},
+    {q:"Min Rate of Descent\nautorotation", a:"60 KIAS"},
+    {q:"Clear Heliport\nTDP", a:"15 ft / 30 KIAS"},
+    {q:"Clear Heliport\nLDP", a:"100 ft / 40 KIAS"},
+    {q:"Rearward TDP", a:"130 ft"},
+    {q:"Rearward LDP", a:"130 ft / 20 kt GS"},
+    {q:"Rearward approach\nairspeed at 150 ft above LDP", a:"40 KIAS"},
+    {q:"Rearward speed\nat LDP +70 ft", a:"30 KIAS"},
+    {q:"Rearward rate of descent", a:"300 ft/min"},
+    {q:"VNE during float inflation\nor with floats inflated", a:"80 KIAS"},
+    {q:"Autorotation flare\naltitude", a:"≈ 100 ft AGL"},
+    {q:"Autorotation\ninitial flare attitude", a:"15° to 20°"},
+    {q:"Autorotation flare\nreduction altitude", a:"≈ 8–12 ft AGL"},
+    {q:"Reduced flare attitude\n(autorotation)", a:"≈ 10°"},
+    {q:"Dual engine IMC auto\nflare attitude at 100 ft", a:"20° Nose-Up"},
+    {q:"Dual engine IMC auto\nlevel airspeed", a:"30 KIAS"},
+    {q:"Min height to attempt\ndual engine restart\n(2500 fpm assumed)", a:"3000–4000 ft"}
+  ],
+
+  fli: [
+    {q:"Red Teardrop\n(AEO)", a:"Transient limit\nMax 12 sec\nLog action required"},
+    {q:"Red Line\n(AEO)", a:"Maximum power limit\nAudio tone if exceeded"},
+    {q:"Amber Rectangle\n(AEO)", a:"Takeoff power rating\nMax 30 minutes\nWhite counter at 90 s remaining"},
+    {q:"Below Amber Rectangle\n(AEO)", a:"Continuous operation"},
+    {q:"Blue Line\n(AEO)", a:"OEI power limit\nMax power available at OEI 30s\nin event of sudden engine failure"},
+    {q:"White Dashed Line\n(AEO)", a:"Desynchronization line\nNR may rise if collective\nlowered below this line"},
+    {q:"Upper Red Line\n(OEI)", a:"Topping signal\nOEI 30 sec power limit\nFADEC inhibits exceedance"},
+    {q:"Red Hatched Rectangle\n(OEI)", a:"OEI 30 sec rating\nMax 30 sec\nRed timer flashes 5 s before end\nLog required"},
+    {q:"Lower Red Line\n(OEI)", a:"OEI 2 min power limit\nFADEC inhibits if topping = 2 min"},
+    {q:"Amber Hatched Rectangle\n(OEI)", a:"OEI 2 min rating\n2.5 min total (incl. 30 s)\nAmber timer flashes 5 s before end\nLog required"},
+    {q:"Amber Line\n(OEI)", a:"OEI continuous limit"},
+    {q:"Red Triangle\nnext to limit", a:"Active topping limit"},
+    {q:"What does HCM call\nif FLI shows N1\nas limiting parameter?", a:"FLI N1"},
+    {q:"What does HCM call\nif FLI shows TQ\nas limiting parameter?", a:"TORQUE"}
+  ],
+
+  callouts: {
+    fire: {
+      title:"Engine Fire — CDR Callouts",
+      sub:"OM-B Table 3-1 · §3.2.1",
+      cards:[
+        {situation:"FIRE warning illuminates. Engine shutdown is required.",
+         prompt:"Your first callout?",
+         answer:"FIRE Drill",
+         followup:"Then: Establish OEI condition. Check speed."},
+        {situation:"OEI condition is established. Time to identify the affected switch.",
+         prompt:"Callout to HCM?",
+         answer:"Identify FIRE Switch i",
+         followup:"HCM responds: 'Confirm FIRE Switch i' — points at the switch."},
+        {situation:"OEI established and HCM finger position confirmed on the correct FIRE switch.",
+         prompt:"Next CDR callout?",
+         answer:"Press and Release",
+         followup:"HCM lifts switch-guard, presses, releases. HCM: 'Pressed and Released'."},
+        {situation:"ACTIVE indicator on, BOT 1 label on, F VALVE CL caution on. FIRE legend still on.",
+         prompt:"Next CDR callout?",
+         answer:"Press Bottle 1",
+         followup:"Callout only after verification of ACTIVE/BOT 1 lights and F VALVE CL caution, and only if FIRE legend is still on."},
+        {situation:"HCM has reported 'Bottle 1 Pressed' and EXT light has come on.",
+         prompt:"CDR callout?",
+         answer:"Checked",
+         followup:"Verifying bottle 1 activated (EXT light comes on)."},
+        {situation:"HCM has called 'Starting Clock'.",
+         prompt:"CDR callout?",
+         answer:"Checked",
+         followup:"Verifying stop-watch is running."},
+        {situation:"Time for Single Engine Emergency Shutdown — the Engine Main Switch identification step.",
+         prompt:"CDR callout?",
+         answer:"Identify Engine Main Switch i",
+         followup:"HCM responds: 'Confirm Engine Main Switch i' — points."},
+        {situation:"HCM has switched the Engine Main Switch to IDLE and called 'IDLE'.",
+         prompt:"CDR callout?",
+         answer:"Engine Main Switch i IDLE"},
+        {situation:"HCM is about to switch to OFF. You have correct engine indications visible on the VMS.",
+         prompt:"CDR callout?",
+         answer:"OFF",
+         followup:"Callout only when correct engine indications visible on VMS."},
+        {situation:"One minute has passed and the FIRE indication is still on.",
+         prompt:"CDR callout?",
+         answer:"Press Bottle 2",
+         followup:"HCM presses bottle 2. HCM: 'Bottle 2 Pressed'."},
+        {situation:"HCM reports 'Bottle 2 Pressed' and EXT light is confirmed on.",
+         prompt:"CDR callout?",
+         answer:"Checked",
+         followup:"Verifying bottle 2 activated."}
+      ]
+    },
+    enginefail: {
+      title:"Engine Failure / Power Split — NR Callouts",
+      sub:"OM-B Table 3-2 · §3.7.1",
+      cards:[
+        {situation:"You are first to notice abnormal engine parameters (TQ, TOT, N1, N2, or FLI).",
+         prompt:"Initial callout?",
+         answer:"Power Split — Call NR",
+         followup:"Give the call as soon as you see something wrong. The analysis starts after."},
+        {situation:"HCM was first to see and called 'Power Split – NR Normal'. You now want ongoing NR awareness.",
+         prompt:"CDR callout?",
+         answer:"Call NR",
+         followup:"HCM continues calling NR Normal/High/Low as applicable."},
+        {situation:"HCM calls 'NR Low, Decreasing'.",
+         prompt:"CDR callout?",
+         answer:"Correcting"},
+        {situation:"HCM calls 'NR High, Increasing'.",
+         prompt:"CDR callout?",
+         answer:"Correcting"},
+        {situation:"HCM calls 'Low 2 minute range' once NR is back under control.",
+         prompt:"CDR callout?",
+         answer:"Checked"},
+        {situation:"HCM calls '30 second range'.",
+         prompt:"CDR callout?",
+         answer:"Checked",
+         followup:"Reduce to OEI 2 min limit latest when red OEI counter flashes."},
+        {situation:"HCM calls 'High 2 minute range'.",
+         prompt:"CDR callout?",
+         answer:"Checked"},
+        {situation:"FLI shows N1 is the limiting parameter (not TQ).",
+         prompt:"How does HCM call this?",
+         answer:"FLI N1",
+         followup:"If FLI shows a different limiting parameter, HCM simply states the name."},
+        {situation:"You need a parameter that is not currently displayed on the VMS.",
+         prompt:"CDR callout?",
+         answer:"Select VMS Page",
+         followup:"To access some parameters, the VMS page must be selected. CDR can ask HCM to select it."}
+      ]
+    },
+    autorotation: {
+      title:"Autorotation — CDR Callouts",
+      sub:"OM-B Table 3-4 · §3.7.4",
+      cards:[
+        {situation:"Autorotation has just been initiated.",
+         prompt:"Your first callout?",
+         answer:"Autorotation — Call NR",
+         followup:"Then: ensure aircraft in trim, airspeed/attitude 60–90 KIAS (75 recommended), MAYDAY call."},
+        {situation:"HCM calls 'NR High'.",
+         prompt:"CDR action focus?",
+         answer:"Adjust collective",
+         followup:"Maintain NR within power-off range. Chevrons on FLI indicate direction of corrective movement."},
+        {situation:"HCM calls 'Check trim'. You correct it.",
+         prompt:"CDR callout when in trim?",
+         answer:"Aircraft in trim"},
+        {situation:"HCM calls 'Check speed' or 'Check attitude'.",
+         prompt:"CDR callout?",
+         answer:"Correcting"},
+        {situation:"HCM calls 'MAYDAY call?'",
+         prompt:"CDR callout?",
+         answer:"MAYDAY, MAYDAY, MAYDAY"},
+        {situation:"Rad Alt indication has been lost and you want it restored.",
+         prompt:"CDR callout?",
+         answer:"SHED BUS to EMERGENCY",
+         followup:"HCM switches SHED BUS to EMERGENCY and repeats."},
+        {situation:"You have decided to commit to landing without engine power.",
+         prompt:"CDR callout?",
+         answer:"Double Engine Emergency Shutdown",
+         followup:"HCM switches both Engine Main Switches to OFF and calls 'Engine Main Switches to OFF'."},
+        {situation:"HCM altitude awareness sequence — when does the dedicated Rad Alt callout begin?",
+         prompt:"Trigger altitude?",
+         answer:"1000 feet Rad Alt",
+         followup:"Then: 1000, 500, 400, 300, 200, 100, Flare, 30."}
+      ]
+    }
+  },
+
+  procedures: [
+    {
+      id:"fire-flight",
+      title:"Engine Fire — IN FLIGHT",
+      ref:"FLM 3.8.4 · OM-B 3.2.1",
+      context:"FIRE warning + voice 'FIRE, ENGINE ONE/TWO FIRE'. Affected engine confirmed. Order the steps.",
+      steps:[
+        "OEI flight condition — Establish",
+        "FIRE sw (affected engine) — Raise guard, press",
+        "BOT 1/BOT 2 pb — Press (bottle 1)",
+        "Clock stop watch — Start",
+        "VMS page — Select",
+        "Affected engine — Identify",
+        "Single engine emergency shutdown — Perform",
+        "Passengers — Alert"
+      ]
+    },
+    {
+      id:"fire-ground",
+      title:"Engine Fire — ON GROUND",
+      ref:"FLM 3.8.4",
+      context:"FIRE warning while on ground. Order the steps.",
+      steps:[
+        "FIRE sw (affected engine) — Raise guard, press",
+        "Both FUEL PRIME PUMP sw's — Check OFF",
+        "BOT 1/BOT 2 pb — Press (bottle 1)",
+        "Clock stop watch — Start",
+        "Both ENG MAIN sw's — OFF",
+        "Passengers — Alert/Evacuate"
+      ]
+    },
+    {
+      id:"sef-hoge-above",
+      title:"Single Engine Failure — HOGE >100 ft — EMERGENCY LANDING",
+      ref:"FLM 3.8.1.2",
+      context:"Engine fails at OGE hover above 100 ft AGL. Emergency landing path.",
+      steps:[
+        "Attitude — Adjust to −15° to −25° nose down",
+        "Collective — Adjust to maintain NR (OEI 30 s as required)",
+        "Landing attitude — Establish",
+        "Collective — Raise to cushion landing"
+      ]
+    },
+    {
+      id:"sef-hoge-below",
+      title:"Single Engine Failure — HOGE <100 ft — EMERGENCY LANDING",
+      ref:"FLM 3.8.1.2",
+      context:"Engine fails at OGE hover below 100 ft AGL.",
+      steps:[
+        "Attitude — Adjust to −5° nose down",
+        "Collective — Adjust to maintain NR (OEI 30 s as required)",
+        "Landing attitude — Establish",
+        "Collective — Raise to cushion landing"
+      ]
+    },
+    {
+      id:"sef-hoge-trans",
+      title:"Single Engine Failure — HOGE — TRANSITION TO OEI FLIGHT",
+      ref:"FLM 3.8.1.2",
+      context:"Engine fails at OGE hover; you choose to fly out rather than land.",
+      steps:[
+        "Attitude — Adjust to −15° to −25° nose down",
+        "Collective — Adjust to maintain NR (OEI 30 s as required)",
+        "Airspeed — Accelerate to VY; reduce power to OEI 2 min limit",
+        "Collective — Reduce to OEI MCP or below (latest when amber counter flashes)",
+        "Affected engine — Identify",
+        "Single engine emergency shutdown — Perform",
+        "In-flight restart — Perform if situation permits",
+        "LAND AS SOON AS PRACTICABLE"
+      ]
+    },
+    {
+      id:"sef-to-rejected",
+      title:"Single Engine Failure — TAKEOFF — REJECTED",
+      ref:"FLM 3.8.1.3",
+      context:"Engine fails during takeoff; you reject and land.",
+      steps:[
+        "Collective — Adjust to maintain NR",
+        "Landing attitude — Establish",
+        "Collective — Raise to cushion landing",
+        "Double engine emergency shutdown — Perform"
+      ]
+    },
+    {
+      id:"sef-to-trans",
+      title:"Single Engine Failure — TAKEOFF — TRANSITION TO OEI",
+      ref:"FLM 3.8.1.3",
+      context:"Engine fails during takeoff; you continue to OEI flight.",
+      steps:[
+        "Collective — Adjust to maintain NR",
+        "Collective — Adjust to OEI 30 sec limit or below",
+        "Airspeed — Gain VY; reduce power to OEI 2 min limit",
+        "Collective — Reduce to OEI MCP or below (latest when amber counter flashes)",
+        "Affected engine — Identify",
+        "Single engine emergency shutdown — Perform",
+        "In-flight restart — Perform if situation permits",
+        "LAND AS SOON AS PRACTICABLE"
+      ]
+    },
+    {
+      id:"auto",
+      title:"Autorotation — VFR",
+      ref:"FLM 3.8.4.2",
+      context:"Dual engine failure in flight. Order all steps to touchdown.",
+      steps:[
+        "Collective — Reduce to maintain NR within limits",
+        "Airspeed — VY",
+        "EMER SHD BUS sw — Lift guard, ON",
+        "Double engine emergency shutdown — Perform",
+        "In-flight restart — Perform",
+        "≈100 ft AGL: Flare attitude — Establish 15° to 20°",
+        "≈8–12 ft AGL: Flare attitude — Reduce to ≈10°",
+        "Heading — Maintain",
+        "Collective — Raise to cushion landing",
+        "BAT MSTR sw — OFF"
+      ]
+    },
+    {
+      id:"deshd-flight",
+      title:"Double Engine Emergency Shutdown — IN FLIGHT",
+      ref:"FLM 3.8.4.1",
+      context:"Both engines must be shut down in flight.",
+      steps:[
+        "IAS — Set to Vy",
+        "Autorotation glide — Establish",
+        "Both ENG MAIN sw's — OFF",
+        "Both EMER OFF sw's — Press (only if engines still running)"
+      ]
+    },
+    {
+      id:"deshd-ground",
+      title:"Double Engine Emergency Shutdown — ON GROUND",
+      ref:"FLM 3.8.4.1",
+      context:"Both engines must be shut down on the ground.",
+      steps:[
+        "Both ENG MAIN sw's — OFF",
+        "Both FUEL PRIME PUMP sw's — OFF",
+        "Both EMER OFF sw's — Press (only if engines still running)",
+        "BAT MSTR sw — OFF"
+      ]
+    },
+    {
+      id:"def-imc",
+      title:"Dual Engine Failure — IMC (Instrument Auto)",
+      ref:"OM-B 3.7.3",
+      context:"Dual engine failure in IMC. Order the actions to touchdown.",
+      steps:[
+        "Collective — Full Down",
+        "Heading — Into Wind",
+        "Airspeed — Minimum descent rate speed",
+        "HCM altitude callouts every 1000 ft (Bar Alt) until 1000 ft Rad Alt",
+        "100 ft: Flare 20° Nose-Up on horizon",
+        "30 KIAS: Level helicopter on artificial horizon",
+        "Cushion"
+      ]
+    }
+  ],
+
+  scenarios: [
+    {q:"You are at 1500 ft AGL in cruise when ENG1 FAIL warning illuminates with PWR SPLIT audio. NR is normal. After establishing OEI flight condition, what is your next action?",
+     o:["Begin autorotation","Identify affected engine, then single engine emergency shutdown","Press FIRE switch","Land immediately"],
+     a:1,
+     e:"Per FLM 3.8.1.4: Establish OEI → Identify affected engine → Single engine emergency shutdown → in-flight restart if situation permits → LAND AS SOON AS PRACTICABLE."},
+
+    {q:"You are at 80 ft hover OGE when ENG2 fails. What initial pitch attitude do you target?",
+     o:["−5° nose down","−10° nose down","−15° to −25° nose down","Level"],
+     a:0,
+     e:"Below 100 ft hover height, initial attitude is −5° nose down (FLM 3.8.1.2). Above 100 ft it would be −15° to −25°."},
+
+    {q:"At an OGE hover of 200 ft you choose to fly out rather than land after a single engine failure. What's the correct initial attitude?",
+     o:["−5° nose down","−10° nose down","−15° to −25° nose down","Level"],
+     a:2,
+     e:"Above 100 ft hover height — both for emergency landing and transition to OEI flight — initial attitude is −15° to −25° nose down."},
+
+    {q:"What is the maximum duration the OEI 30 sec rating may be used?",
+     o:["30 seconds, no log needed","30 seconds; FADEC inhibits exceedance; must be logged","30 seconds, total per flight","Unlimited if NR is normal"],
+     a:1,
+     e:"OEI 30 sec rating: 30 seconds maximum, FADEC automatically inhibits exceedance, and use/duration must be recorded in the aircraft logbook."},
+
+    {q:"How long is the total OEI 2 min rating allowed (including any 30 sec range usage)?",
+     o:["2 minutes total","2.5 minutes total","30 seconds","5 minutes total"],
+     a:1,
+     e:"OEI 2 min rating is limited to 2.5 minutes total — and that includes any time used in the 30 sec range."},
+
+    {q:"Engine fire in flight — bottle 1 has been pressed and EXT light is on, but the FIRE warning is still illuminated. How long do you wait before considering bottle 2?",
+     o:["30 seconds","1 minute","2 minutes","5 minutes"],
+     a:1,
+     e:"If situation permits and FIRE warning is still on after 1 minute, press bottle 2."},
+
+    {q:"After bottle 2 has been activated and the FIRE warning still remains on, the correct action is:",
+     o:["LAND AS SOON AS POSSIBLE","LAND AS SOON AS PRACTICABLE","LAND IMMEDIATELY","Continue to destination"],
+     a:2,
+     e:"If FIRE warning remains on after both bottles have been activated: LAND IMMEDIATELY (FLM 3.8.4 — Engine fire in flight)."},
+
+    {q:"During a rearward takeoff, what is the maximum rate of climb between hover and TDP?",
+     o:["200 ft/min","300 ft/min","500 ft/min","Unlimited"],
+     a:1,
+     e:"Rearward climb to TDP: max 300 ft/min, hover power +0.5 to 1.0 FLI, maintain takeoff area in sight (FLM Supplement 9.1, C.4.1.2)."},
+
+    {q:"For a Cat A rearward profile to an elevated helipad with TDP at 130 ft, what TDP altitude should you set on the baro altimeter?",
+     o:["Helipad altitude + 130 ft","Helipad altitude + 130 ft + 70 ft","130 ft above QNH","TDP height only"],
+     a:1,
+     e:"Add 70 ft to the TDP height to get the indicated TDP height on the baro altimeter (e.g. 130 + 70 = 200 ft above the helipad)."},
+
+    {q:"For a Cat A rearward LDP altitude on baro altimeter below 5000 ft DA/PA, what value do you add to the LDP height?",
+     o:["+ 70 ft","+ 90 ft","+ 100 ft","+ 130 ft"],
+     a:1,
+     e:"Below 5000 ft DA/PA: LDP altitude = LDP height + 90 ft. Above 5000 ft DA/PA: + 100 ft."},
+
+    {q:"Dual engine failure in IMC — at what height does the HCM call 'Flare'?",
+     o:["30 ft","100 ft","200 ft","500 ft"],
+     a:1,
+     e:"At 100 ft, flare 20° Nose-Up on horizon. The HCM sequence is: 1000 ft Rad Alt, 500, 400, 300, 200, 100, Flare, 30."},
+
+    {q:"Which autorotation airspeed gives the minimum rate of descent?",
+     o:["60 KIAS","75 KIAS","90 KIAS","Vy"],
+     a:0,
+     e:"60 KIAS = minimum rate of descent. 90 KIAS = maximum range. 75 KIAS is the recommended general autorotation airspeed."},
+
+    {q:"VNE during emergency floatation gear inflation, or with floats inflated, is:",
+     o:["60 KIAS","80 KIAS","100 KIAS","120 KIAS"],
+     a:1,
+     e:"Although the floats may be armed above 80 kt, the VNE during inflation or with floats inflated is 80 KIAS."},
+
+    {q:"During OEI 2 min flight, the amber counter starts to flash 5 seconds before its end. What's the correct action?",
+     o:["Continue OEI 2 min","Reduce collective to OEI MCP or below","Reduce to OEI 30 sec","Land immediately"],
+     a:1,
+     e:"Latest when the amber OEI counter flashes, reduce collective to OEI MCP or below — after reaching safe altitude."},
+
+    {q:"After loss of Rad Alt indication during autorotation, what does the CDR command?",
+     o:["'Switch backup'","'SHED BUS to EMERGENCY'","'Set baro altimeter'","'Standby instruments'"],
+     a:1,
+     e:"Per OM-B Table 3-4: CDR commands 'SHED BUS to EMERGENCY'; HCM switches the SHED BUS to EMERGENCY and repeats the call."},
+
+    {q:"When the CDR decides to land without engine power during autorotation, what is the CDR's command to the HCM?",
+     o:["'Both engines OFF'","'Double Engine Emergency Shutdown'","'Engine Main Switches to OFF'","'Cut throttles'"],
+     a:1,
+     e:"CDR command: 'Double Engine Emergency Shutdown'. HCM then switches both Engine Main Switches to OFF and calls 'Engine Main Switches to OFF'."},
+
+    {q:"Pre-Takeoff checklist — what is the response to 'Engine Main Switches'?",
+     o:["ON","FLIGHT, GUARDED, XXX %","IDLE","START"],
+     a:1,
+     e:"OM-B Appendix 1: Engine Main Switches → 'FLIGHT, GUARDED, XXX %' (where XXX is the actual NR readout)."},
+
+    {q:"Tailwind component is permitted during which rearward operations?",
+     o:["Takeoff only","Landing only","Both","Neither"],
+     a:3,
+     e:"CAUTION in FLM Supplement 9.1: Tailwind component is PROHIBITED for both rearward takeoff AND rearward landing."},
+
+    {q:"For a rearward landing, the approach is initiated at 40 KIAS at what altitude above the LDP?",
+     o:["70 ft","100 ft","150 ft","300 ft"],
+     a:2,
+     e:"Initiate approach at 40 KIAS at 150 ft above the LDP. Rate of descent 300 ft/min. At LDP +70 ft, slow to 30 kt KIAS."},
+
+    {q:"After landing in autorotation, the last action is:",
+     o:["Both ENG MAIN sw's — OFF","BAT MSTR sw — OFF","Press both EMER OFF sw's","Rotor brake — Apply"],
+     a:1,
+     e:"FLM 3.8.4.2 step 10: After landing, BAT MSTR sw — OFF."},
+
+    {q:"During engine fire procedure, when does the extinguisher bottle begin discharging?",
+     o:["Immediately when BOT pb is pressed","Only after FIRE switch is pressed","When N1 < 45 %","After 30 second delay"],
+     a:2,
+     e:"Per FLM note: 'Extinguisher bottle will begin discharging when N1 < 45 %.' This is why the affected engine must shut down first via the FIRE switch."},
+
+    {q:"What does the BLUE LINE on the FLI represent (AEO indications)?",
+     o:["OEI continuous limit","OEI power limit (max available at OEI 30s on sudden engine failure)","Maximum AEO power","Topping signal"],
+     a:1,
+     e:"Blue line = OEI power limit. It shows the maximum power that will be available at the OEI 30 second limit in case of a sudden engine failure."},
+
+    {q:"What does the WHITE DASHED LINE on the FLI represent?",
+     o:["OEI continuous limit","Desynchronization line — NR may rise if collective is lowered below it","Topping signal","Maximum range autorotation"],
+     a:1,
+     e:"White dashed line = desynchronization line. If the collective is lowered below this line, NR may increase."},
+
+    {q:"In the engine fire crew coordination, the CDR gives the 'Press Bottle 1' callout only after which conditions?",
+     o:["FIRE legend on","ACTIVE and BOT 1 lights/legends on","F VALVE CL caution on","All three together"],
+     a:3,
+     e:"CDR callout 'Press Bottle 1' only after verification of ACTIVE and BOT 1 lights/legends AND F VALVE CL caution AND only if FIRE legend is still on."}
+  ],
+
+  reference: {
+    speeds:[
+      ["Vtoss","45 KIAS"],
+      ["Vy","65 KIAS"],
+      ["Climb","70 KIAS"],
+      ["Enroute","120 KIAS"],
+      ["Final approach","100 KIAS"],
+      ["Autorotation","60–90 KIAS (75 rec.)"],
+      ["Auto max range","90 KIAS"],
+      ["Auto min R/D","60 KIAS"],
+      ["Clear heliport TDP","15 ft / 30 KIAS"],
+      ["Clear heliport LDP","100 ft / 40 KIAS"],
+      ["Rearward TDP","130 ft"],
+      ["Rearward LDP","130 ft / 20 kt GS"],
+      ["Rearward approach","40 KIAS @ LDP +150 ft"],
+      ["Rearward R/D","300 ft/min"],
+      ["VNE w/ floats","80 KIAS"]
+    ],
+    fli:[
+      ["Red teardrop","Transient (12 s, log)"],
+      ["Red line","Max power, audio"],
+      ["Amber rectangle","TO power, 30 min"],
+      ["Below amber","Continuous"],
+      ["Blue line","OEI power limit"],
+      ["White dashed","Desync line"],
+      ["Upper red (OEI)","OEI 30s limit"],
+      ["Red hatched","OEI 30s rating"],
+      ["Lower red (OEI)","OEI 2 min limit"],
+      ["Amber hatched","OEI 2 min rating (2.5 min)"],
+      ["Amber line (OEI)","OEI continuous"]
+    ],
+    pretakeoff:[
+      "1. Engine Main Switches — FLIGHT, GUARDED, XXX %",
+      "2. MFDs and Master List — CHECKED",
+      "3. Altimeters — QNH XXXX, XXX FEET LEFT, RIGHT AND CENTER",
+      "4. Bugs — SET",
+      "5. Fuel — XXX KILOS, SUFFICIENT",
+      "6. Avionics — SET AND CHECKED",
+      "7. Autopilot — ON",
+      "8. Compasses — XXX DEGREES AND SET",
+      "9. Floats — AS REQUIRED",
+      "10. Cabin Clear? — CABIN CLEAR!",
+      "11. Take-off Brief — PERFORMED"
+    ],
+    prelanding:[
+      "1. Floats — AS REQUIRED",
+      "2. TAWS — SET",
+      "3. Master List — CHECKED",
+      "4. Compasses — XXX DEGREES AND SET",
+      "5. Bugs and Altitude Acquire — AS REQUIRED",
+      "6. Cabin Clear? — CABIN CLEAR!"
+    ],
+    shortfinal:[
+      "1. Camera — SET",
+      "2. Radar — SET",
+      "3. Landing and Go-Around Procedure — BRIEFED"
+    ],
+    autoIMC:[
+      "Collective — Full Down",
+      "Heading — Into Wind",
+      "Airspeed — Min descent rate (60 KIAS)",
+      "HCM: 1000 ft Rad Alt, 500, 400, 300, 200, 100, Flare, 30",
+      "100 ft — Flare 20° Nose-Up",
+      "30 KIAS — Level on artificial horizon",
+      "Cushion"
+    ]
+  }
+};
+
+/* ============================================================
+ * STATE — persisted progress
+ * ============================================================ */
+const STATE_KEY = "h145prep:v1";
+let state = {
+  speeds:{seen:0, correct:0},
+  fli:{seen:0, correct:0},
+  callouts:{fire:{seen:0,correct:0}, enginefail:{seen:0,correct:0}, autorotation:{seen:0,correct:0}},
+  procedures:{},
+  scenarios:{seen:0, correct:0}
+};
+async function loadState(){
+  const v = await Storage.get(STATE_KEY);
+  if(v){try{state = Object.assign(state, JSON.parse(v))}catch(e){}}
+}
+async function saveState(){
+  await Storage.set(STATE_KEY, JSON.stringify(state));
+}
+function bumpStat(path, correct){
+  const parts = path.split(".");
+  let n = state;
+  for(let i=0;i<parts.length-1;i++){
+    if(!n[parts[i]]) n[parts[i]] = {};
+    n = n[parts[i]];
+  }
+  const k = parts[parts.length-1];
+  if(!n[k]) n[k] = {seen:0,correct:0};
+  n[k].seen += 1;
+  if(correct) n[k].correct += 1;
+  saveState();
+}
+
+/* ============================================================
+ * UTILITIES
+ * ============================================================ */
+function shuffle(a){
+  const r = a.slice();
+  for(let i=r.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [r[i],r[j]] = [r[j],r[i]];
+  }
+  return r;
+}
+function el(html){
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+function clear(node){while(node.firstChild) node.removeChild(node.firstChild)}
+
+/* ============================================================
+ * ROUTER
+ * ============================================================ */
+let currentRoute = "home";
+let currentParams = [];
+
+const routes = {};
+function navigate(hash){
+  if(!hash || hash === "#" || hash === "") hash = "#home";
+  const h = hash.replace(/^#/,"");
+  const [r, ...rest] = h.split("/");
+  currentRoute = r;
+  currentParams = rest;
+  render();
+}
+function parseRoute(){
+  return {route: currentRoute, params: currentParams};
+}
+function syncFromHash(){
+  const h = (location.hash||"").replace(/^#/,"") || "home";
+  const [r, ...rest] = h.split("/");
+  currentRoute = r;
+  currentParams = rest;
+}
+function render(){
+  const {route, params} = parseRoute();
+  const fn = routes[route] || routes.home;
+  const view = document.getElementById("view");
+  clear(view);
+  fn(view, params);
+  view.classList.add("fade-in");
+  setTimeout(()=>view.classList.remove("fade-in"), 260);
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    const r = b.dataset.route;
+    const isActive =
+      (r === "home" && route === "home") ||
+      (r === "cards" && (route === "cards" || route === "speeds" || route === "fli")) ||
+      (r === "callouts" && route === "callouts") ||
+      (r === "procs" && (route === "procs" || route === "proc")) ||
+      (r === "quiz" && route === "quiz");
+    b.classList.toggle("active", isActive);
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", () => {syncFromHash(); render()});
+window.addEventListener("popstate", () => {syncFromHash(); render()});
+
+/* ============================================================
+ * VIEW: HOME
+ * ============================================================ */
+routes.home = (root) => {
+  const speedsTotal = DATA.speeds.length + DATA.fli.length;
+  const speedsSeen = (state.speeds.seen||0) + (state.fli.seen||0);
+  const speedsCorrect = (state.speeds.correct||0) + (state.fli.correct||0);
+
+  const calloutTotal = Object.values(DATA.callouts).reduce((s,c)=>s+c.cards.length,0);
+  const calloutSeen = Object.values(state.callouts).reduce((s,c)=>s+(c.seen||0),0);
+  const calloutCorrect = Object.values(state.callouts).reduce((s,c)=>s+(c.correct||0),0);
+
+  const procTotal = DATA.procedures.length;
+  const procDone = Object.values(state.procedures).filter(p=>p && p.correct).length;
+
+  const scenTotal = DATA.scenarios.length;
+  const scenSeen = state.scenarios.seen || 0;
+  const scenCorrect = state.scenarios.correct || 0;
+
+  const pct = (s,t) => t ? Math.round(100*s/t) : 0;
+
+  root.appendChild(el(`
+    <div class="dash-intro">
+      <b>Stavanger sim eval</b> · CDR seat · VFR + emergencies. Five modules below — drill them in any order. Your progress is saved automatically.
+    </div>
+  `));
+
+  const grid = el(`<div class="module-grid"></div>`);
+
+  grid.appendChild(makeModuleCard({
+    num:"01",
+    title:"Speeds &amp; FLI",
+    desc:"Flashcards. V-speeds, autorotation, rearward, FLI &amp; OEI limits.",
+    seen:speedsSeen, total:speedsTotal, correct:speedsCorrect,
+    route:"#cards"
+  }));
+
+  grid.appendChild(makeModuleCard({
+    num:"02",
+    title:"Crew Callouts",
+    desc:"CDR challenge / response. Engine fire, power split, autorotation.",
+    seen:calloutSeen, total:calloutTotal, correct:calloutCorrect,
+    route:"#callouts"
+  }));
+
+  grid.appendChild(makeModuleCard({
+    num:"03",
+    title:"Procedure Steps",
+    desc:"Tap steps in the correct order. 11 procedures.",
+    seen:procDone, total:procTotal, correct:procDone,
+    route:"#procs",
+    completionLabel:true
+  }));
+
+  grid.appendChild(makeModuleCard({
+    num:"04",
+    title:"Scenario Quiz",
+    desc:"Multiple choice. Conditions, indications, decisions.",
+    seen:scenSeen, total:scenTotal, correct:scenCorrect,
+    route:"#quiz"
+  }));
+
+  grid.appendChild(makeModuleCard({
+    num:"05",
+    title:"Reference",
+    desc:"Quick lookup: speeds, FLI, normal checklists, IMC auto.",
+    route:"#ref",
+    noStats:true
+  }));
+
+  root.appendChild(grid);
+
+  // Reset
+  const resetBtn = el(`<button class="btn block" style="margin-top:8px">Reset Progress</button>`);
+  resetBtn.addEventListener("click", async () => {
+    if(!confirm("Reset all progress?")) return;
+    state = {
+      speeds:{seen:0,correct:0}, fli:{seen:0,correct:0},
+      callouts:{fire:{seen:0,correct:0},enginefail:{seen:0,correct:0},autorotation:{seen:0,correct:0}},
+      procedures:{}, scenarios:{seen:0,correct:0}
+    };
+    await saveState();
+    render();
+  });
+  root.appendChild(resetBtn);
+};
+
+function makeModuleCard({num,title,desc,seen,total,correct,route,noStats,completionLabel}){
+  const card = el(`<button class="module-card" type="button"></button>`);
+  card.innerHTML = `
+    <div class="num">MODULE / ${num}</div>
+    <h3>${title}</h3>
+    <div class="desc">${desc}</div>
+    ${noStats ? "" : `
+    <div class="stat-row">
+      <span>${completionLabel?"DONE":"SEEN"} <b>${seen||0}</b>/${total||0}</span>
+      ${completionLabel?"":`<span>OK <b>${correct||0}</b></span>`}
+      <div class="progress-bar"><div class="fill" style="width:${total?Math.round(100*(seen||0)/total):0}%"></div></div>
+    </div>`}
+  `;
+  card.addEventListener("click", () => navigate(route));
+  return card;
+}
+
+/* ============================================================
+ * VIEW: CARDS HUB (Speeds + FLI)
+ * ============================================================ */
+routes.cards = (root) => {
+  root.appendChild(makeBackBar("Cards", "home"));
+  root.appendChild(el(`
+    <div class="subnav">
+      <button data-go="#speeds" class="active">Speeds</button>
+      <button data-go="#fli">FLI &amp; OEI</button>
+    </div>
+  `));
+  // Default to speeds
+  routes.speeds(root, [], true);
+  root.querySelectorAll("[data-go]").forEach(b => {
+    b.addEventListener("click", () => navigate(b.dataset.go));
+  });
+};
+
+function makeBackBar(crumbText, target){
+  const bar = el(`
+    <div class="backbar">
+      <button class="back-btn">‹ Back</button>
+      <span class="crumb">${crumbText}</span>
+    </div>
+  `);
+  bar.querySelector(".back-btn").addEventListener("click", () => navigate("#"+target));
+  return bar;
+}
+
+/* ============================================================
+ * VIEW: SPEEDS / FLI flashcards (shared engine)
+ * ============================================================ */
+function flashcardView({root, deck, deckKey, title, sub, embedded}){
+  if(!embedded){
+    root.appendChild(makeBackBar(title.toUpperCase(), "home"));
+    root.appendChild(el(`
+      <div class="subnav">
+        <button data-go="#speeds" class="${deckKey==='speeds'?'active':''}">Speeds</button>
+        <button data-go="#fli" class="${deckKey==='fli'?'active':''}">FLI &amp; OEI</button>
+      </div>
+    `));
+    root.querySelectorAll("[data-go]").forEach(b => {
+      b.addEventListener("click", () => navigate(b.dataset.go));
+    });
+  }
+
+  const order = shuffle(deck.map((_,i)=>i));
+  let idx = 0;
+  let revealed = false;
+
+  const cardWrap = el(`<div></div>`);
+  const meta = el(`<div class="fc-meta"><span class="title">${title}</span><span class="counter"></span></div>`);
+  const card = el(`<div class="flashcard" tabindex="0"></div>`);
+  const actions = el(`<div class="fc-actions"></div>`);
+  const skipBtn = el(`<button class="btn">Skip</button>`);
+  const dontBtn = el(`<button class="btn danger" style="display:none">Didn't get</button>`);
+  const gotBtn = el(`<button class="btn success" style="display:none">Got it</button>`);
+  const nextBtn = el(`<button class="btn primary" style="flex:0 0 auto;width:auto;display:none">Next ›</button>`);
+
+  cardWrap.appendChild(meta);
+  cardWrap.appendChild(card);
+  cardWrap.appendChild(actions);
+  actions.appendChild(skipBtn);
+  actions.appendChild(dontBtn);
+  actions.appendChild(gotBtn);
+
+  function paint(){
+    const n = deck[order[idx]];
+    revealed = false;
+    card.classList.remove("revealed");
+    card.innerHTML = `
+      <div class="question">${n.q.replace(/\n/g,"<br>")}</div>
+      <div class="reveal-hint">Tap to reveal</div>
+    `;
+    meta.querySelector(".counter").textContent = `${idx+1} / ${order.length}`;
+    skipBtn.style.display = "";
+    dontBtn.style.display = "none";
+    gotBtn.style.display = "none";
+  }
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    const n = deck[order[idx]];
+    const isLong = n.a.split("\n").length > 1 && n.a.length > 26;
+    card.classList.add("revealed");
+    card.innerHTML = `
+      <div class="question">${n.q.replace(/\n/g,"<br>")}</div>
+      <div class="answer ${isLong?"long":""}">${n.a.replace(/\n/g,"<br>")}</div>
+    `;
+    skipBtn.style.display = "none";
+    dontBtn.style.display = "";
+    gotBtn.style.display = "";
+  }
+  function next(correct){
+    bumpStat(deckKey, correct);
+    if(idx < order.length-1){
+      idx++;
+      paint();
+    } else {
+      // Done
+      cardWrap.innerHTML = "";
+      cardWrap.appendChild(el(`
+        <div class="result-card win">
+          <div class="label">Deck Complete</div>
+          <div class="score">✓</div>
+          <div class="sub">${order.length} cards reviewed</div>
+        </div>
+      `));
+      const again = el(`<button class="btn primary block">Shuffle &amp; Restart</button>`);
+      again.addEventListener("click", () => {
+        idx = 0;
+        const reshuf = shuffle(deck.map((_,i)=>i));
+        order.length = 0;
+        reshuf.forEach(v=>order.push(v));
+        cardWrap.innerHTML = "";
+        cardWrap.appendChild(meta);
+        cardWrap.appendChild(card);
+        cardWrap.appendChild(actions);
+        paint();
+      });
+      cardWrap.appendChild(again);
+    }
+  }
+
+  card.addEventListener("click", reveal);
+  skipBtn.addEventListener("click", reveal);
+  gotBtn.addEventListener("click", () => next(true));
+  dontBtn.addEventListener("click", () => next(false));
+
+  paint();
+  root.appendChild(cardWrap);
+}
+
+routes.speeds = (root, _, embedded) => {
+  if(!embedded){
+    root.appendChild(makeBackBar("Speeds", "home"));
+    root.appendChild(el(`
+      <div class="subnav">
+        <button data-go="#speeds" class="active">Speeds</button>
+        <button data-go="#fli">FLI &amp; OEI</button>
+      </div>
+    `));
+    root.querySelectorAll("[data-go]").forEach(b => {
+      b.addEventListener("click", () => navigate(b.dataset.go));
+    });
+  }
+  flashcardView({root, deck: DATA.speeds, deckKey:"speeds", title:"V-Speeds & Geometry", embedded:true});
+};
+
+routes.fli = (root, _, embedded) => {
+  if(!embedded){
+    root.appendChild(makeBackBar("FLI / OEI", "home"));
+    root.appendChild(el(`
+      <div class="subnav">
+        <button data-go="#speeds">Speeds</button>
+        <button data-go="#fli" class="active">FLI &amp; OEI</button>
+      </div>
+    `));
+    root.querySelectorAll("[data-go]").forEach(b => {
+      b.addEventListener("click", () => navigate(b.dataset.go));
+    });
+  }
+  flashcardView({root, deck: DATA.fli, deckKey:"fli", title:"FLI / OEI Indications", embedded:true});
+};
+
+/* ============================================================
+ * VIEW: CALLOUTS
+ * ============================================================ */
+routes.callouts = (root, params) => {
+  root.appendChild(makeBackBar("Callouts", "home"));
+  if(params.length === 0){
+    // Submenu
+    root.appendChild(el(`<div class="section-title">Crew Coordination</div>`));
+    root.appendChild(el(`<div class="section-sub">CDR perspective · Tap a deck</div>`));
+    const list = el(`<div class="module-grid"></div>`);
+    [
+      ["fire","Engine Fire","OM-B Table 3-1 · §3.2.1",DATA.callouts.fire.cards.length],
+      ["enginefail","Engine Failure / Power Split","OM-B Table 3-2 · §3.7.1",DATA.callouts.enginefail.cards.length],
+      ["autorotation","Autorotation","OM-B Table 3-4 · §3.7.4",DATA.callouts.autorotation.cards.length]
+    ].forEach(([key,title,sub,n]) => {
+      const stat = state.callouts[key] || {seen:0,correct:0};
+      const c = el(`
+        <button class="module-card" type="button">
+          <div class="num">${sub}</div>
+          <h3>${title}</h3>
+          <div class="desc">${n} drills</div>
+          <div class="stat-row">
+            <span>SEEN <b>${stat.seen}</b>/${n}</span>
+            <span>OK <b>${stat.correct}</b></span>
+            <div class="progress-bar"><div class="fill" style="width:${Math.round(100*stat.seen/n)}%"></div></div>
+          </div>
+        </button>
+      `);
+      c.addEventListener("click", () => navigate(`#callouts/${key}`));
+      list.appendChild(c);
+    });
+    root.appendChild(list);
+    return;
+  }
+  // Drill mode
+  const key = params[0];
+  const deck = DATA.callouts[key];
+  if(!deck){navigate("#callouts");return}
+  calloutDrill(root, key, deck);
+};
+
+function calloutDrill(root, key, deck){
+  const order = shuffle(deck.cards.map((_,i)=>i));
+  let idx = 0;
+  let revealed = false;
+
+  const head = el(`
+    <div>
+      <div class="section-title">${deck.title}</div>
+      <div class="section-sub">${deck.sub}</div>
+    </div>
+  `);
+  root.appendChild(head);
+
+  const meta = el(`<div class="fc-meta"><span class="title">CDR drill</span><span class="counter"></span></div>`);
+  const sit = el(`<div class="situation-block"></div>`);
+  const prompt = el(`<div class="prompt-block"></div>`);
+  const reveal = el(`<div class="answer-reveal" style="display:none"></div>`);
+  const actions = el(`<div class="fc-actions"></div>`);
+  const showBtn = el(`<button class="btn block">Reveal CDR callout</button>`);
+  const dontBtn = el(`<button class="btn danger" style="display:none">Missed</button>`);
+  const gotBtn = el(`<button class="btn success" style="display:none">Got it</button>`);
+
+  root.appendChild(meta);
+  root.appendChild(sit);
+  root.appendChild(prompt);
+  root.appendChild(reveal);
+  root.appendChild(actions);
+  actions.appendChild(showBtn);
+  actions.appendChild(dontBtn);
+  actions.appendChild(gotBtn);
+
+  function paint(){
+    const c = deck.cards[order[idx]];
+    revealed = false;
+    sit.innerHTML = `<div class="label">Situation</div><div class="text">${c.situation}</div>`;
+    prompt.innerHTML = `<div class="label">Your callout</div><div class="text">${c.prompt}</div>`;
+    reveal.style.display = "none";
+    reveal.innerHTML = "";
+    showBtn.style.display = "";
+    dontBtn.style.display = "none";
+    gotBtn.style.display = "none";
+    meta.querySelector(".counter").textContent = `${idx+1} / ${order.length}`;
+  }
+  function showAnswer(){
+    if(revealed) return;
+    revealed = true;
+    const c = deck.cards[order[idx]];
+    reveal.innerHTML = `
+      <div class="label">CDR says</div>
+      <div class="quote">${c.answer}</div>
+      ${c.followup ? `<div class="followup">${c.followup}</div>` : ""}
+    `;
+    reveal.style.display = "";
+    showBtn.style.display = "none";
+    dontBtn.style.display = "";
+    gotBtn.style.display = "";
+  }
+  function advance(correct){
+    bumpStat("callouts."+key, correct);
+    if(idx < order.length-1){
+      idx++;
+      paint();
+    } else {
+      const total = order.length;
+      head.remove();meta.remove();sit.remove();prompt.remove();reveal.remove();actions.remove();
+      const done = el(`
+        <div class="result-card win">
+          <div class="label">Deck Complete</div>
+          <div class="score">✓</div>
+          <div class="sub">${total} callouts drilled</div>
+        </div>
+      `);
+      root.appendChild(done);
+      const again = el(`<button class="btn primary block" style="margin-bottom:8px">Shuffle &amp; Restart</button>`);
+      const back = el(`<button class="btn block">Back to callouts</button>`);
+      again.addEventListener("click", () => {root.innerHTML="";root.appendChild(makeBackBar("Callouts","home"));calloutDrill(root,key,deck)});
+      back.addEventListener("click", () => navigate("#callouts"));
+      root.appendChild(again);
+      root.appendChild(back);
+    }
+  }
+  showBtn.addEventListener("click", showAnswer);
+  gotBtn.addEventListener("click", () => advance(true));
+  dontBtn.addEventListener("click", () => advance(false));
+  paint();
+}
+
+/* ============================================================
+ * VIEW: PROCEDURES
+ * ============================================================ */
+routes.procs = (root) => {
+  root.appendChild(makeBackBar("Steps", "home"));
+  root.appendChild(el(`<div class="section-title">Procedure Ordering</div>`));
+  root.appendChild(el(`<div class="section-sub">Tap each step in the correct order</div>`));
+  const list = el(`<div class="module-grid"></div>`);
+  DATA.procedures.forEach(p => {
+    const done = state.procedures[p.id] && state.procedures[p.id].correct;
+    const tries = state.procedures[p.id] ? state.procedures[p.id].tries : 0;
+    const c = el(`
+      <button class="module-card" type="button">
+        <div class="num">${p.ref}</div>
+        <h3>${p.title}</h3>
+        <div class="stat-row">
+          <span>${p.steps.length} STEPS</span>
+          <span>${done ? "<b style='color:var(--green)'>SOLVED</b>" : (tries ? "ATTEMPTED · "+tries : "NEW")}</span>
+          <div class="progress-bar"><div class="fill" style="width:${done?100:0}%"></div></div>
+        </div>
+      </button>
+    `);
+    c.addEventListener("click", () => navigate(`#proc/${p.id}`));
+    list.appendChild(c);
+  });
+  root.appendChild(list);
+};
+
+routes.proc = (root, params) => {
+  const p = DATA.procedures.find(x => x.id === params[0]);
+  if(!p){navigate("#procs");return}
+  root.appendChild(makeBackBar("Steps", "procs"));
+  root.appendChild(el(`<div class="section-title">${p.title}</div>`));
+  root.appendChild(el(`<div class="section-sub">${p.ref}</div>`));
+  root.appendChild(el(`<div class="proc-info"><b>Context:</b> ${p.context}</div>`));
+
+  const correctOrder = p.steps.slice();
+  const shuffled = shuffle(correctOrder.map((s,i)=>({s,origIdx:i})));
+  const placement = []; // user's order: array of origIdx in click order
+  let solved = false;
+
+  const list = el(`<div class="step-list"></div>`);
+  shuffled.forEach(({s,origIdx}) => {
+    const node = el(`
+      <button class="step" data-idx="${origIdx}">
+        <span class="badge">·</span>
+        <span class="body"><span class="item">${s}</span></span>
+      </button>
+    `);
+    node.addEventListener("click", () => {
+      if(solved || node.classList.contains("placed")) return;
+      placement.push(origIdx);
+      node.classList.add("placed");
+      node.querySelector(".badge").textContent = placement.length;
+      if(placement.length === correctOrder.length){
+        showCheckBtn();
+      }
+    });
+    list.appendChild(node);
+  });
+  root.appendChild(list);
+
+  const ctrls = el(`<div class="row" style="margin-bottom:10px"></div>`);
+  const undoBtn = el(`<button class="btn">Undo</button>`);
+  const resetBtn = el(`<button class="btn">Reset</button>`);
+  const checkBtn = el(`<button class="btn primary" style="display:none">Check Order</button>`);
+  ctrls.appendChild(undoBtn);
+  ctrls.appendChild(resetBtn);
+  ctrls.appendChild(checkBtn);
+  root.appendChild(ctrls);
+
+  const resultBox = el(`<div></div>`);
+  root.appendChild(resultBox);
+
+  function showCheckBtn(){checkBtn.style.display=""}
+  undoBtn.addEventListener("click", () => {
+    if(solved || placement.length === 0) return;
+    const last = placement.pop();
+    const node = list.querySelector(`[data-idx="${last}"]`);
+    node.classList.remove("placed");
+    node.querySelector(".badge").textContent = "·";
+    checkBtn.style.display = "none";
+  });
+  resetBtn.addEventListener("click", () => {
+    placement.length = 0;
+    list.querySelectorAll(".step").forEach(n => {
+      n.classList.remove("placed","correct","wrong");
+      n.querySelector(".badge").textContent = "·";
+      const actualNote = n.querySelector(".actual");
+      if(actualNote) actualNote.remove();
+    });
+    checkBtn.style.display = "none";
+    resultBox.innerHTML = "";
+    solved = false;
+  });
+  checkBtn.addEventListener("click", () => {
+    if(!state.procedures[p.id]) state.procedures[p.id] = {tries:0, correct:false};
+    state.procedures[p.id].tries += 1;
+    let allRight = true;
+    list.querySelectorAll(".step").forEach(n => {
+      const placedAt = placement.indexOf(parseInt(n.dataset.idx)) + 1; // 1-indexed
+      const actual = parseInt(n.dataset.idx) + 1;
+      n.classList.remove("placed");
+      if(placedAt === actual){
+        n.classList.add("correct");
+      } else {
+        n.classList.add("wrong");
+        n.querySelector(".body").appendChild(el(`<div class="actual">Correct order: <b>#${actual}</b></div>`));
+        allRight = false;
+      }
+    });
+    solved = true;
+    state.procedures[p.id].correct = state.procedures[p.id].correct || allRight;
+    saveState();
+
+    resultBox.innerHTML = "";
+    if(allRight){
+      resultBox.appendChild(el(`
+        <div class="result-card win">
+          <div class="label">All Steps Correct</div>
+          <div class="score">✓</div>
+          <div class="sub">${correctOrder.length} steps in order</div>
+        </div>
+      `));
+    } else {
+      resultBox.appendChild(el(`
+        <div class="result-card fail">
+          <div class="label">Order Errors</div>
+          <div class="score">✗</div>
+          <div class="sub">Red steps show the correct sequence number</div>
+        </div>
+      `));
+    }
+    const again = el(`<button class="btn primary block" style="margin-top:8px">Try Again</button>`);
+    again.addEventListener("click", () => resetBtn.click());
+    resultBox.appendChild(again);
+    const back = el(`<button class="btn block" style="margin-top:8px">Back to procedures</button>`);
+    back.addEventListener("click", () => navigate("#procs"));
+    resultBox.appendChild(back);
+    checkBtn.style.display = "none";
+  });
+};
+
+/* ============================================================
+ * VIEW: SCENARIO QUIZ
+ * ============================================================ */
+routes.quiz = (root) => {
+  root.appendChild(makeBackBar("Quiz", "home"));
+  root.appendChild(el(`<div class="section-title">Scenario Quiz</div>`));
+  root.appendChild(el(`<div class="section-sub">${DATA.scenarios.length} questions · randomized</div>`));
+
+  const order = shuffle(DATA.scenarios.map((_,i)=>i));
+  let idx = 0;
+  let sessionCorrect = 0;
+
+  const meta = el(`<div class="fc-meta"><span class="title">Question</span><span class="counter"></span></div>`);
+  root.appendChild(meta);
+  const qBox = el(`<div></div>`);
+  root.appendChild(qBox);
+
+  function paint(){
+    qBox.innerHTML = "";
+    const s = DATA.scenarios[order[idx]];
+    meta.querySelector(".counter").textContent = `${idx+1} / ${order.length}`;
+    const qNode = el(`<div class="scen-question">${s.q}</div>`);
+    qBox.appendChild(qNode);
+
+    const opts = el(`<div class="option-list"></div>`);
+    const letters = ["A","B","C","D","E"];
+    s.o.forEach((text, i) => {
+      const opt = el(`
+        <button class="option">
+          <span class="letter">${letters[i]}</span>
+          <span class="text">${text}</span>
+        </button>
+      `);
+      opt.addEventListener("click", () => {
+        if(opts.classList.contains("locked-set")) return;
+        opts.classList.add("locked-set");
+        opts.querySelectorAll(".option").forEach(o => o.classList.add("locked"));
+        const correct = i === s.a;
+        if(correct){
+          opt.classList.add("correct");
+          sessionCorrect++;
+        } else {
+          opt.classList.add("wrong");
+          // Highlight correct
+          opts.children[s.a].classList.add("correct");
+        }
+        bumpStat("scenarios", correct);
+
+        const expl = el(`<div class="scen-explain">${s.e}</div>`);
+        qBox.appendChild(expl);
+
+        const nextBtn = el(`<button class="btn primary block">${idx<order.length-1?"Next Question ›":"Finish"}</button>`);
+        nextBtn.addEventListener("click", () => {
+          if(idx < order.length-1){idx++;paint()}
+          else finish();
+        });
+        qBox.appendChild(nextBtn);
+      });
+      opts.appendChild(opt);
+    });
+    qBox.appendChild(opts);
+  }
+
+  function finish(){
+    qBox.innerHTML = "";
+    const total = order.length;
+    const pct = Math.round(100*sessionCorrect/total);
+    const win = pct >= 80;
+    qBox.appendChild(el(`
+      <div class="result-card ${win?"win":"fail"}">
+        <div class="label">Session Score</div>
+        <div class="score">${sessionCorrect}/${total}</div>
+        <div class="sub">${pct}% correct</div>
+      </div>
+    `));
+    const again = el(`<button class="btn primary block" style="margin-top:8px">Restart Quiz</button>`);
+    again.addEventListener("click", () => navigate("#quiz"));
+    qBox.appendChild(again);
+    const back = el(`<button class="btn block" style="margin-top:8px">Back home</button>`);
+    back.addEventListener("click", () => navigate("#home"));
+    qBox.appendChild(back);
+  }
+
+  paint();
+};
+
+/* ============================================================
+ * VIEW: REFERENCE
+ * ============================================================ */
+routes.ref = (root) => {
+  root.appendChild(makeBackBar("Reference", "home"));
+  root.appendChild(el(`<div class="section-title">Reference</div>`));
+  root.appendChild(el(`<div class="section-sub">Quick lookup · all numbers</div>`));
+
+  // Speeds
+  const speedsBox = el(`<div class="ref-section"><h2>V-Speeds &amp; Geometry</h2></div>`);
+  const speedsTable = el(`<table class="ref-table"></table>`);
+  DATA.reference.speeds.forEach(([k,v]) => {
+    speedsTable.appendChild(el(`<tr><td>${k}</td><td>${v}</td></tr>`));
+  });
+  speedsBox.appendChild(speedsTable);
+  root.appendChild(speedsBox);
+
+  // FLI
+  const fliBox = el(`<div class="ref-section"><h2>FLI / OEI Indications</h2></div>`);
+  const fliTable = el(`<table class="ref-table"></table>`);
+  DATA.reference.fli.forEach(([k,v]) => {
+    fliTable.appendChild(el(`<tr><td>${k}</td><td>${v}</td></tr>`));
+  });
+  fliBox.appendChild(fliTable);
+  root.appendChild(fliBox);
+
+  // Pre-takeoff
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Pre-Takeoff Checklist</h2>
+      <div class="ref-list">${DATA.reference.pretakeoff.map(s => s).join("<br>")}</div>
+    </div>
+  `));
+
+  // Pre-landing
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Pre-Landing Checklist</h2>
+      <div class="ref-list">${DATA.reference.prelanding.map(s => s).join("<br>")}</div>
+    </div>
+  `));
+
+  // Short final
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Short Final</h2>
+      <div class="ref-list">${DATA.reference.shortfinal.map(s => s).join("<br>")}</div>
+    </div>
+  `));
+
+  // IMC auto
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Dual Engine Failure — IMC Auto</h2>
+      <div class="ref-list">${DATA.reference.autoIMC.map(s => "› " + s).join("<br>")}</div>
+    </div>
+  `));
+
+  // Rearward profile
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Rearward TO &amp; LDG</h2>
+      <table class="ref-table">
+        <tr><td>Hover height (initial)</td><td>4 ft</td></tr>
+        <tr><td>Rearward climb height</td><td>10 ft</td></tr>
+        <tr><td>Climb to TDP rate</td><td>≤ 300 ft/min</td></tr>
+        <tr><td>TDP</td><td>130 ft</td></tr>
+        <tr><td>LDP</td><td>130 ft / 20 kt GS</td></tr>
+        <tr><td>Approach @ LDP +150 ft</td><td>40 KIAS</td></tr>
+        <tr><td>@ LDP +70 ft</td><td>30 KIAS</td></tr>
+        <tr><td>Approach R/D</td><td>300 ft/min</td></tr>
+        <tr><td>Tailwind component</td><td>PROHIBITED</td></tr>
+        <tr><td>Baro TDP altitude</td><td>TDP height + 70 ft</td></tr>
+        <tr><td>Baro LDP altitude (&lt;5000 DA)</td><td>LDP height + 90 ft</td></tr>
+        <tr><td>Baro LDP altitude (&gt;5000 DA)</td><td>LDP height + 100 ft</td></tr>
+      </table>
+    </div>
+  `));
+
+  // Crew coordination summary
+  root.appendChild(el(`
+    <div class="ref-section">
+      <h2>Crew Coord — CDR Highlights</h2>
+      <div class="ref-list">
+        <span class="sub">Engine fire</span>
+        FIRE Drill › Identify FIRE Switch i › Press and Release › Press Bottle 1 › (1 min) › Press Bottle 2<br>
+        <span class="sub">Single eng. shutdown</span>
+        Identify Engine Main Switch i › "i IDLE" › OFF (when VMS confirms)<br>
+        <span class="sub">Power split</span>
+        Power Split – Call NR · Call NR · Correcting · Checked<br>
+        <span class="sub">Autorotation</span>
+        Autorotation – Call NR · Aircraft in trim · Correcting · MAYDAY × 3 · SHED BUS to EMERGENCY · Double Engine Emergency Shutdown<br>
+        <span class="note">HCM altitude calls: 1000 Rad Alt, 500, 400, 300, 200, 100, Flare, 30</span>
+      </div>
+    </div>
+  `));
+};
+
+/* ============================================================
+ * INIT
+ * ============================================================ */
+document.querySelectorAll(".nav-item").forEach(b => {
+  b.addEventListener("click", () => {
+    const r = b.dataset.route;
+    navigate("#"+r);
+  });
+});
+
+(async () => {
+  await loadState();
+  syncFromHash();
+  render();
+})();
+</script>
+</body>
+</html>
